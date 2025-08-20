@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta + SEO + PWA Niceties -->
+    <title>Ganesh Chaturthi Wishes 🎆</title>
+    <meta name="description" content="Create and share personalized Ganesh Chaturthi greetings with your friends and family. May Lord Ganesha bless you with wisdom, prosperity, and joy!">
+    <meta name="theme-color" content="#1a0c2c">
+    
+    <!-- Inline CSS for Single-File Requirement -->
+    <style>
+        :root {
+            --primary-color: #ff9933;
+            --secondary-color: #ff4d4d;
+            --glow-color: #ffddaa;
+            --bg-dark: #1a0c2c;
+            --bg-light: #4c2a6a;
+            --text-color: #f0e6ff;
+        }
+
+        /* Basic Reset & Body Styling */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-dark) url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cg fill="%234c2a6a" fill-opacity="0.2"%3E%3Crect x="0" y="0" width="50" height="50"/%3E%3Crect x="50" y="50" width="50" height="50"/%3E%3C/g%3E%3C/svg%3E');
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            overflow: hidden; /* Prevent scrollbars from animations */
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2; /* Sits above background animations */
+            
+            /* Glassmorphism Effect */
+            background: rgba(26, 12, 44, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* 1. Header GIF */
+        .header-gif {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 153, 51, 0.3);
+        }
+
+        /* 2. Festive Greeting */
+        .greeting {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            margin-bottom: 2rem;
+            font-weight: bold;
+            line-height: 1.4;
+            
+            /* Neon Glow Text */
+            color: #fff;
+            text-shadow: 
+                0 0 5px var(--glow-color), 
+                0 0 10px var(--glow-color), 
+                0 0 20px var(--primary-color), 
+                0 0 30px var(--primary-color);
+
+            /* Fade-in Animation */
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3. Name Input Field */
+        .name-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .name-input::placeholder {
+            color: rgba(240, 230, 255, 0.6);
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 153, 51, 0.5);
+        }
+
+        /* 4, 5, 6. Buttons Styling */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+        
+        .btn-primary:hover, .btn-primary:focus {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:focus {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn .icon {
+            margin-right: 0.5rem;
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* 6. Special Gifts Button Animation */
+        .btn-gifts {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px 0 rgba(255, 77, 77, 0.7); }
+            70% { box-shadow: 0 0 25px 10px rgba(255, 77, 77, 0); }
+            100% { box-shadow: 0 0 10px 0 rgba(255, 77, 77, 0); }
+        }
+
+        /* 4. Generated Wish Message */
+        .wish-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--primary-color);
+            font-weight: bold;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s;
+        }
+
+        /* 7. Background Music Controls */
+        #audio-controls {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+        #mute-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 8. Background Animations (Petals & Fireworks) */
+        .background-animations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--primary-color);
+            border-radius: 50% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---- NEW: Firework Styles ---- */
+        .firework {
+            position: absolute;
+            bottom: 0;
+            width: 2px;
+            height: 6px;
+            background: linear-gradient(to top, var(--glow-color), transparent);
+        }
+
+        .particle {
+            position: absolute;
+            top: 100%;
+            left: -1px; /* Center the particle */
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 0; /* Starts invisible */
+            box-shadow: 0 0 #fff; /* Placeholder */
+        }
+
+        @keyframes launch {
+            0% { transform: translateY(0); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-80vh); opacity: 0; }
+        }
+
+        @keyframes explode-1 {
+            0% { transform: scale(0); opacity: 1; }
+            100% {
+                transform: scale(1.2); opacity: 0;
+                box-shadow: 35px -35px 0 0px #ff9933, -35px 35px 0 0px #ff4d4d, 35px 35px 0 0px #f0e6ff, -35px -35px 0 0px #ffddaa, 0px 50px 0 0px #ff9933, 0px -50px 0 0px #ff4d4d, 50px 0px 0 0px #f0e6ff, -50px 0px 0 0px #ffddaa;
+            }
+        }
+        @keyframes explode-2 {
+            0% { transform: scale(0); opacity: 1; }
+            100% {
+                transform: scale(1.1); opacity: 0;
+                box-shadow: 25px -45px 0 0px #ffddaa, -45px 25px 0 0px #ff9933, 15px 55px 0 0px #ff4d4d, -55px -15px 0 0px #f0e6ff, -10px 30px 0 0px #ffddaa, 30px -10px 0 0px #ff9933, 60px 10px 0 0px #ff4d4d, -10px -60px 0 0px #f0e6ff;
+            }
+        }
+        @keyframes explode-3 {
+            0% { transform: scale(0); opacity: 1; }
+            100% {
+                transform: scale(1.3); opacity: 0;
+                box-shadow: 40px 10px 0 0px #ff9933, -10px -40px 0 0px #f0e6ff, 10px -40px 0 0px #ff4d4d, -40px 10px 0 0px #ffddaa, 0px 60px 0 0px #ff9933, 0px -60px 0 0px #ff4d4d, 20px 20px 0 0px #f0e6ff, -20px -20px 0 0px #ffddaa;
+            }
+        }
+        @keyframes explode-4 {
+            0% { transform: scale(0); opacity: 1; }
+            100% {
+                transform: scale(1.0); opacity: 0;
+                box-shadow: -20px 50px 0 0px #ffddaa, 50px -20px 0 0px #ff9933, -50px -20px 0 0px #ff4d4d, 20px 50px 0 0px #f0e6ff, -30px 30px 0 0px #ffddaa, 30px -30px 0 0px #ff9933, 40px 40px 0 0px #ff4d4d, -40px -40px 0 0px #f0e6ff;
+            }
+        }
+
+        /* 13. Footer */
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(240, 230, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 8. Background Animation Container -->
+    <div class="background-animations" aria-hidden="true"></div>
+
+    <main class="container">
+        <!-- 1. Header GIF -->
+        <img src="ganesha.gif" alt="Lord Ganesha" class="header-gif">
+
+        <!-- 2. Festive Greeting -->
+        <h1 class="greeting">
+            🪔 Ganesh Chaturthi Mubarak! May Lord Ganesha bless you with wisdom, prosperity, and joy! 🐘✨
+        </h1>
+
+        <!-- 3. Name Input Field -->
+        <input type="text" id="nameInput" class="name-input" placeholder="Enter your name" aria-label="Enter your name">
+
+        <!-- 4. Generate Wish Button -->
+        <button id="generateBtn" class="btn btn-primary">Generate Ganesh Wish</button>
+
+        <!-- Generated Message Container (initially hidden) -->
+        <p id="wishMessage" class="wish-message" aria-live="polite"></p>
+
+        <!-- 5. WhatsApp Share Button -->
+        <a id="whatsappShareBtn" href="#" class="btn btn-secondary" role="button" style="display: none;" aria-label="Share on WhatsApp">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16.75 13.96c.25.13.41.2.52.33.12.14.18.28.18.42 0 .2-.1.38-.27.54-.17.16-.38.3-.64.41-.26.12-.58.17-96.17a7.94 7.94 0 01-1.36-.12 3.32 3.32 0 01-1.07-.44c-.28-.16-.54-.37-.77-.6-.23-.23-.42-.48-.56-.75-.14-.27-.23-.56-.23-.86 0-.07.01-.14.02-.22.02-.07.04-.15.06-.22.02-.06.05-.12.08-.19s.07-.12.11-.18c.04-.06.08-.12.13-.17.05-.05.11-.1.17-.14.06-.04.12-.08.19-.11.07-.03.14-.06.22-.08a.94.94 0 01.27-.05c.1 0 .18.01.25.03.07.02.13.04.19.06.06.02.1.06.14.09.04.03.07.07.1.12.03.05.07.1.1.16.03.06.07.13.1.2.03.07.06.14.09.2l.1.26c.03.09.06.18.08.25.03.08.05.15.07.22.02.07.03.12.03.15 0 .1-.02.2-.05.28-.03.08-.08.15-.14.2-.06.05-.13.1-.2.13-.07.03-.15.05-.22.05-.07 0-.14-.01-.2-.03-.06-.02-.13-.05-.2-.08-.07-.03-.13-.06-.2-.1-.06-.04-.13-.08-.2-.13a4.2 4.2 0 01-.18-.16c-.06-.06-.12-.12-.17-.18-.05-.06-.1-.13-.15-.2a5.4 5.4 0 01-.6-1.02c-.1-.23-.18-.47-.23-.7l-.08-1c-.02-.16-.03-.3-.03-.43 0-.39.08-.75.25-1.06.17-.31.4-.58.7-.79.3-.21.65-.38 1.04-.49.4-.11.83-.17 1.3-.17.17 0 .34.02.5.05.17.03.34.08.5.15.17.07.32.16.47.28.15.12.28.26.4.43.12.17.21.36.28.57.07.21.1.43.1.67 0 .1-.01.2-.03.3-.02.1-.05.2-.09.28-.04.08-.08.16-.14.23-.06.07-.12.14-.19.2-.07.06-.15.11-.22.15-.08.04-.16.08-.24.1-.08.02-.16.03-.24.03-.1 0-.2-.02-.28-.05-.09-.03-.17-.08-.25-.13-.08-.05-.15-.12-.22-.2-.07-.08-.13-.16-.17-.25-.05-.09-.08-.2-.1-.31 0-.07.01-.14.03-.2.02-.06.05-.12.08-.18.04-.08.1-.17.18-.28.08-.11.18-.21.28-.3.1-.09.2-.17.32-.24.12-.07.24-.13.36-.17.13-.04.26-.07.38-.09.13-.02.26-.03.38-.03s.24.01.36.03c.12.02.24.05.36.09.11.04.23.09.34.15.1.06.2.14.28.22.08.08.16.18.22.28.06.1.11.2.15.31z"/></svg>
+            Share on WhatsApp
+        </a>
+
+        <!-- 6. Special Gifts Button -->
+        <a href="https://amzn.to/4mxI5yL" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-gifts" role="button">
+            Special Gifts 🎁
+        </a>
+
+        <!-- 13. Footer -->
+        <p class="footer">Made with ❤️ by Aditya</p>
+    </main>
+    
+    <!-- 7. Background Music -->
+    <audio id="background-music" src="song.mp3" loop></audio>
+    <div id="audio-controls">
+        <button id="mute-btn" aria-label="Mute or Unmute Music">
+            <svg id="unmute-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.482 5.482 0 0 1 11.025 8a5.482 5.482 0 0 1-1.61 3.89l.706.706z"/><path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/></svg>
+            <svg id="mute-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="display: none;"><path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zm7.137 2.096a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0z"/></svg>
+        </button>
+    </div>
+
+    <!-- Inline JavaScript for Single-File Requirement -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Element selections
+            const nameInput = document.getElementById('nameInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const wishMessageEl = document.getElementById('wishMessage');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+
+            // Audio elements
+            const audio = document.getElementById('background-music');
+            const muteBtn = document.getElementById('mute-btn');
+            const muteIcon = document.getElementById('mute-icon');
+            const unmuteIcon = document.getElementById('unmute-icon');
+            let isMuted = true;
+
+            // Generate Wish Logic
+            generateBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                const displayName = name ? name : 'Everyone';
+                const message = `Ganesh Chaturthi greetings from ${displayName}! 🎉 May Vighnaharta remove all obstacles and bring you happiness!`;
+                
+                wishMessageEl.textContent = message;
+                wishMessageEl.style.display = 'block';
+                whatsappShareBtn.style.display = 'inline-flex';
+                updateWhatsAppLink(message);
+            });
+
+            // Update WhatsApp Share Link Logic
+            function updateWhatsAppLink(message) {
+                const pageUrl = window.location.href;
+                const shareText = `${message} See this wish at: ${pageUrl}`;
+                const encodedText = encodeURIComponent(shareText);
+                whatsappShareBtn.href = `https://api.whatsapp.com/send?text=${encodedText}`;
+            }
+
+            // Audio Controls Logic
+            function playAudio() {
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        isMuted = false;
+                        audio.muted = false;
+                        updateMuteButton();
+                    }).catch(error => {
+                        console.log("Autoplay was prevented. User interaction is needed.");
+                        isMuted = true;
+                        audio.muted = true;
+                        updateMuteButton();
+                    });
+                }
+            }
+            document.body.addEventListener('click', playAudio, { once: true });
+            document.body.addEventListener('touchstart', playAudio, { once: true });
+
+            function updateMuteButton() {
+                muteIcon.style.display = isMuted ? 'block' : 'none';
+                unmuteIcon.style.display = isMuted ? 'none' : 'block';
+            }
+
+            muteBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                audio.muted = isMuted;
+                updateMuteButton();
+            });
+            
+            // 8. Background Animations Logic
+            const animContainer = document.querySelector('.background-animations');
+
+            // Petals
+            const petalCount = 20;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = Math.random() * 10 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                animContainer.appendChild(petal);
+            }
+
+            // ---- NEW: Fireworks ----
+            const fireworkCount = 15;
+            const explosionAnims = ['explode-1', 'explode-2', 'explode-3', 'explode-4'];
+
+            for (let i = 0; i < fireworkCount; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+
+                const launchDelay = Math.random() * 5; // Stagger launches up to 5s
+                const launchDuration = 1.5 + Math.random();
+                
+                firework.style.left = `${Math.random() * 95 + 2.5}%`;
+                firework.style.animation = `launch ${launchDuration}s ease-out ${launchDelay}s infinite`;
+
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const explosionAnim = explosionAnims[Math.floor(Math.random() * explosionAnims.length)];
+                // Explosion starts right after the launch ends
+                particle.style.animation = `${explosionAnim} 0.8s ease-out ${launchDelay + launchDuration}s infinite`;
+                
+                firework.appendChild(particle);
+                animContainer.appendChild(firework);
+            }
+        });
+    </script>
+    <script type="text/javascript">
+	atOptions = {
+		'key' : '63908d61130ed3b1ee450ec664a0a0bd',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+</script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'd6b411525331bc741e9397bf63688bf7',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+</body>
+</html>
